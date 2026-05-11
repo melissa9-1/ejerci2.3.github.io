@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript Interactivos</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f0f2f5; padding: 30px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #1a73e8; }
+        nav { background: #333; padding: 10px; border-radius: 8px; margin-bottom: 25px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; position: sticky; top: 10px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; font-size: 14px; }
+        section { border-bottom: 1px solid #eee; padding: 20px 0; }
+        .controles { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100px; }
+        button { padding: 8px 15px; background-color: #1a73e8; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #1557b0; }
+        .resultado { background: #e8f0fe; padding: 15px; border-radius: 5px; color: #185abc; font-weight: bold; min-height: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ejercicios de JavaScript Interactivos</h1>
+    
+    <nav>
+        <a href="#ej4">Ej 4</a> <a href="#ej5">Ej 5</a> <a href="#ej6">Ej 6</a>
+        <a href="#ej7">Ej 7</a> <a href="#ej8">Ej 8</a> <a href="#ej9">Ej 9</a>
+    </nav>
+
+    <section id="ej4">
+        <h2>4. Mensaje según la edad (Embebido)</h2>
+        <div class="controles">
+            <label>Ingresa la edad:</label>
+            <input type="number" id="inputEdad" placeholder="Ej. 20">
+            <button onclick="verificarEdad()">Verificar</button>
+        </div>
+        <div class="resultado" id="res4">Esperando datos...</div>
+        <script>
+            function verificarEdad() {
+                const edad = document.getElementById("inputEdad").value;
+                if(edad === "") return;
+                const mensaje = (edad >= 18) ? "Resultado: Es mayor de edad" : "Resultado: Es menor de edad";
+                document.getElementById("res4").innerText = mensaje;
+            }
+        </script>
+    </section>
+
+    <section id="ej5">
+        <h2>5. Área de un rectángulo</h2>
+        <div class="controles">
+            <input type="number" id="base" placeholder="Base">
+            <input type="number" id="altura" placeholder="Altura">
+            <button onclick="calcularArea()">Calcular Área</button>
+        </div>
+        <div class="resultado" id="res5"></div>
+    </section>
+
+    <section id="ej6">
+        <h2>6. Celsius a Fahrenheit</h2>
+        <div class="controles">
+            <input type="number" id="celsius" placeholder="°C">
+            <button onclick="convertirTemp()">Convertir</button>
+        </div>
+        <div class="resultado" id="res6"></div>
+    </section>
+
+    <section id="ej7">
+        <h2>7. Calcular Descuento</h2>
+        <div class="controles">
+            <input type="number" id="precio" placeholder="Precio S/">
+            <input type="number" id="desc" placeholder="Descuento %">
+            <button onclick="aplicarDescuento()">Calcular Precio</button>
+        </div>
+        <div class="resultado" id="res7"></div>
+    </section>
+
+    <section id="ej8">
+        <h2>8. Tabla de multiplicar</h2>
+        <div class="controles">
+            <input type="number" id="numTabla" placeholder="Número">
+            <button onclick="generarTabla()">Generar Tabla</button>
+        </div>
+        <div class="resultado" id="res8"></div>
+    </section>
+
+    <section id="ej9">
+        <h2>9. Contar números pares</h2>
+        <p class="enunciado">Ingresa números separados por comas:</p>
+        <div class="controles">
+            <input type="text" id="listaNumeros" placeholder="4,7,10..." style="width: 250px;">
+            <button onclick="contarPares()">Contar Pares</button>
+        </div>
+        <div class="resultado" id="res9"></div>
+    </section>
+</div>
+
+<section id="ej10">
+        <h2>10. Evaluar Nivel de Rendimiento</h2>
+        <p class="enunciado">Ingresa el promedio del estudiante (0-20):</p>
+        <div class="controles">
+            <input type="number" id="promedioEstudiante" placeholder="Promedio" min="0" max="20">
+            <button onclick="evaluarRendimiento()">Evaluar Nivel</button>
+        </div>
+        <div class="resultado" id="res10"></div>
+    </section>
+
+<script src="soluciones.js"></script>
+</body>
+</html>
